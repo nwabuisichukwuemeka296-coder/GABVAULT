@@ -1,16 +1,505 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>GABVAULT | Business Management</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<script src="js/app.js"></script>
-<script src="js/dashboard.js"></script>
-<script src="js/products.js"></script>
-<script src="js/inventory.js"></script>
-<script src="js/sales.js"></script>
+
 <body>
-    
+
+    <!-- APPLICATION CONTAINER -->
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <h2>GABVAULT</h2>
+                <p>SMART BUSINESS. BETTER CONTROL.</p>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="#" class="nav-link active" data-page="dashboardPage">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-page="productsPage">
+                    <span>▣</span> Products
+                </a>
+
+                <a href="#" class="nav-link" data-page="inventoryPage">
+                    <span>▤</span> Inventory
+                </a>
+
+                <a href="#" class="nav-link" data-page="salesPage">
+                    <span>₦</span> Sales
+                </a>
+
+                <p class="menu-heading">MANAGEMENT</p>
+
+                <a href="#" class="nav-link" data-page="reportsPage">
+                    <span>▥</span> Reports
+                </a>
+
+                <a href="#" class="nav-link" data-page="settingsPage">
+                    <span>⚙</span> Settings
+                </a>
+
+                <a href="#" class="nav-link" data-page="helpPage">
+                    <span>?</span> Help & Support
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>GABVAULT</p>
+                <small>Business Management System</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="top-header">
+
+                <div class="header-left">
+
+                    <button id="menuToggle" class="menu-toggle"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false">
+                        ☰
+                    </button>
+
+                    <div>
+                        <p class="welcome-text">Welcome back,</p>
+                        <h2>Business Owner</h2>
+                    </div>
+
+                </div>
+
+                <div class="header-right">
+
+                    <button class="notification-btn" aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <div class="user-profile">
+                        <div class="user-avatar">BO</div>
+
+                        <div>
+                            <h4>Business Owner</h4>
+                            <small>Administrator</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ========================= -->
+            <!-- DASHBOARD PAGE -->
+            <!-- ========================= -->
+
+            <section id="dashboardPage" class="page-section active">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Dashboard Overview</h1>
+                        <p>Here's what's happening with your business today.</p>
+                    </div>
+
+                    <button class="primary-btn">
+                        + Record a Sale
+                    </button>
+                </div>
+
+
+                <!-- STATISTICS CARDS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">₦</div>
+                        <p>Total Revenue</p>
+                        <h2 id="totalRevenue">₦0</h2>
+                        <small>Business revenue</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">▤</div>
+                        <p>Total Sales</p>
+                        <h2 id="totalOrders">0</h2>
+                        <small>Orders recorded</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">▣</div>
+                        <p>Products in Stock</p>
+                        <h2 id="productsInStock">0</h2>
+                        <small>Available products</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">!</div>
+                        <p>Low Stock Alerts</p>
+                        <h2 id="lowStock">0</h2>
+                        <small>Products needing attention</small>
+                    </div>
+
+                </div>
+
+
+                <!-- ANALYTICS SECTION -->
+                <div class="dashboard-grid">
+
+                    <div class="content-card sales-overview">
+
+                        <div class="card-header">
+                            <div>
+                                <h3>Sales Overview</h3>
+                                <p>Monthly sales performance</p>
+                            </div>
+
+                            <span class="card-label">Last 6 Months</span>
+                        </div>
+
+                        <div class="chart-container" id="salesChart">
+                            <!-- Sales chart will be generated by dashboard.js -->
+                        </div>
+
+                    </div>
+
+
+                    <div class="content-card">
+
+                        <div class="card-header">
+                            <div>
+                                <h3>Stock Summary</h3>
+                                <p>Inventory status</p>
+                            </div>
+                        </div>
+
+                        <div class="stock-summary">
+
+                            <div class="stock-item">
+                                <span class="stock-dot available"></span>
+                                <span>Available Stock</span>
+                                <strong>Healthy</strong>
+                            </div>
+
+                            <div class="stock-item">
+                                <span class="stock-dot low"></span>
+                                <span>Low Stock</span>
+                                <strong>Monitor</strong>
+                            </div>
+
+                            <div class="stock-item">
+                                <span class="stock-dot empty"></span>
+                                <span>Out of Stock</span>
+                                <strong>Review</strong>
+                            </div>
+
+                        </div>
+
+                        <p class="stock-note">
+                            Detailed inventory information is available
+                            in the Inventory section.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT ACTIVITY -->
+                <div class="content-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Activity</h3>
+                            <p>Latest business transactions</p>
+                        </div>
+
+                        <a href="#" class="view-link"
+                            data-page="salesPage">View Sales</a>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Transaction</th>
+                                    <th>Activity</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>#GV-001</td>
+                                    <td>Sample transaction</td>
+                                    <td>Today</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>#GV-002</td>
+                                    <td>Sample stock update</td>
+                                    <td>Today</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================= -->
+            <!-- PRODUCTS PAGE -->
+            <!-- ========================= -->
+
+            <section id="productsPage" class="page-section">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Products Management</h1>
+                        <p>Manage, search and organise your products.</p>
+                    </div>
+
+                    <button class="primary-btn">
+                        + Add New Product
+                    </button>
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="product-toolbar">
+
+                        <input
+                            type="text"
+                            id="productSearch"
+                            placeholder="Search products..."
+                        >
+
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Food">Food</option>
+                            <option value="Others">Others</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>SKU</th>
+                                    <th>Category</th>
+                                    <th>Cost Price</th>
+                                    <th>Selling Price</th>
+                                    <th>Quantity</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productsTableBody">
+                                <!-- Products will be displayed by products.js -->
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================= -->
+            <!-- INVENTORY PAGE -->
+            <!-- ========================= -->
+
+            <section id="inventoryPage" class="page-section">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Inventory Management</h1>
+                        <p>Monitor your stock levels and product availability.</p>
+                    </div>
+
+                    <button class="primary-btn">
+                        + Update Stock
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Stock Items</p>
+                        <h2>0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Low Stock</p>
+                        <h2>0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Out of Stock</p>
+                        <h2>0</h2>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+                    <h3>Inventory Records</h3>
+                    <p>Stock records will appear here as we build the inventory module.</p>
+                </div>
+
+            </section>
+
+
+            <!-- ========================= -->
+            <!-- SALES PAGE -->
+            <!-- ========================= -->
+
+            <section id="salesPage" class="page-section">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Sales Management</h1>
+                        <p>Record and track your business sales.</p>
+                    </div>
+
+                    <button class="primary-btn">
+                        + New Sale
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Sales</p>
+                        <h2>0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Today's Revenue</p>
+                        <h2>₦0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Transactions</p>
+                        <h2>0</h2>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+                    <h3>Sales Transactions</h3>
+                    <p>Your recorded sales will appear here.</p>
+                </div>
+
+            </section>
+
+
+            <!-- ========================= -->
+            <!-- REPORTS PAGE -->
+            <!-- ========================= -->
+
+            <section id="reportsPage" class="page-section">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Business Reports</h1>
+                        <p>Review your business performance and records.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Reports & Analytics</h3>
+                    <p>Sales reports, revenue reports and inventory reports will be developed here.</p>
+                </div>
+
+            </section>
+
+
+            <!-- ========================= -->
+            <!-- SETTINGS PAGE -->
+            <!-- ========================= -->
+
+            <section id="settingsPage" class="page-section">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Settings</h1>
+                        <p>Manage your business application preferences.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Application Settings</h3>
+                    <p>Business profile and application preferences will be configured here.</p>
+                </div>
+
+            </section>
+
+
+            <!-- ========================= -->
+            <!-- HELP PAGE -->
+            <!-- ========================= -->
+
+            <section id="helpPage" class="page-section">
+
+                <div class="page-header">
+                    <div>
+                        <h1>Help & Support</h1>
+                        <p>Get assistance with using GABVAULT.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>How can we help?</h3>
+                    <p>Support information and user guides will be added here.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/sales.js"></script>
+
 </body>
 </html>
+
