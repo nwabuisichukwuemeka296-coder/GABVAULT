@@ -311,25 +311,28 @@
                     </div>
 
 
-                    <div class="table-responsive">
+                    <div class="table-container">
 
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Product</th>
-                                    <th>SKU</th>
-                                    <th>Category</th>
-                                    <th>Cost Price</th>
-                                    <th>Selling Price</th>
-                                    <th>Quantity</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
+                       
+   <table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th>Category</th>
+            <th>Cost Price</th>
+            <th>Selling Price</th>
+            <th>Profit</th>
+            <th>Quantity</th>
+            <th>Stock Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
 
-                            <tbody id="productsTableBody">
-                                <!-- Products will be displayed by products.js -->
-                            </tbody>
-                        </table>
+    <tbody id="productsTableBody">
+        <!-- Products will be displayed by products.js -->
+    </tbody>
+  </table>
 
                     </div>
 
@@ -461,89 +464,446 @@
             <!-- INVENTORY PAGE -->
             <!-- ========================= -->
 
-            <section id="inventoryPage" class="page-section">
+           
+<section id="inventoryPage" class="page-section">
 
-                <div class="page-header">
-                    <div>
-                        <h1>Inventory Management</h1>
-                        <p>Monitor your stock levels and product availability.</p>
-                    </div>
+    <!-- INVENTORY HEADER -->
+    <div class="page-header">
+        <div>
+            <h1>Inventory Management</h1>
+            <p>Monitor your stock levels and product availability.</p>
+        </div>
 
-                    <button class="primary-btn">
-                        + Update Stock
-                    </button>
-                </div>
+        <button class="primary-btn" id="updateStockBtn">
+            + Update Stock
+        </button>
+    </div>
 
-                <div class="stats-grid">
+    <!-- INVENTORY SUMMARY -->
+    <div class="stats-grid">
 
-                    <div class="stat-card">
-                        <p>Total Stock Items</p>
-                        <h2>0</h2>
-                    </div>
+        <div class="stat-card">
+            <p>Total Products</p>
+            <h2 id="totalInventoryProducts">0</h2>
+        </div>
 
-                    <div class="stat-card">
-                        <p>Low Stock</p>
-                        <h2>0</h2>
-                    </div>
+        <div class="stat-card">
+            <p>Total Stock Units</p>
+            <h2 id="totalStockUnits">0</h2>
+        </div>
 
-                    <div class="stat-card">
-                        <p>Out of Stock</p>
-                        <h2>0</h2>
-                    </div>
+        <div class="stat-card">
+            <p>Low Stock</p>
+            <h2 id="lowStockItems">0</h2>
+        </div>
 
-                </div>
+        <div class="stat-card">
+            <p>Out of Stock</p>
+            <h2 id="outOfStockItems">0</h2>
+        </div>
 
-                <div class="content-card">
-                    <h3>Inventory Records</h3>
-                    <p>Stock records will appear here as we build the inventory module.</p>
-                </div>
+    </div>
 
-            </section>
+    <!-- INVENTORY RECORDS -->
+    <div class="content-card">
+
+        <h3>Inventory Records</h3>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="product-toolbar">
+
+            <input
+                type="text"
+                id="inventorySearch"
+                placeholder="Search products..."
+            >
+
+            <select id="inventoryCategoryFilter">
+                <option value="">All Categories</option>
+            </select>
+
+        </div>
+
+        <!-- INVENTORY TABLE -->
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th>Category</th>
+                        <th>Cost Price</th>
+                        <th>Quantity</th>
+                        <th>Stock Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="inventoryTableBody">
+                    <!-- Inventory records will be displayed by inventory.js -->
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+
+
+<!-- STOCK MOVEMENT HISTORY -->
+<div class="content-card stock-history-card">
+
+    <h3>Stock Movement History</h3>
+
+    <p>Track all stock increases and decreases.</p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Movement</th>
+                    <th>Previous Stock</th>
+                    <th>Quantity</th>
+                    <th>New Stock</th>
+                    <th>Reason</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="stockHistoryTableBody">
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 20px;">
+                        No stock movements recorded yet.
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+
+<!-- STOCK ADJUSTMENT MODAL -->
+<div class="modal-overlay" id="stockModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>Update Product Stock</h2>
+                <p>Record stock received or stock removed.</p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeStockModal">
+                &times;
+            </button>
+        </div>
+
+        <form id="stockAdjustmentForm">
+
+            <div class="form-group">
+                <label for="stockProduct">Choose Product</label>
+
+                <select id="stockProduct" required>
+                    <option value="">Select a product</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Adjustment Type</label>
+
+                <select id="stockAdjustmentType" required>
+                    <option value="">Select adjustment type</option>
+                    <option value="in">Stock In (+)</option>
+                    <option value="out">Stock Out (-)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="stockQuantity">Quantity</label>
+
+                <input
+                    type="number"
+                    id="stockQuantity"
+                    min="1"
+                    placeholder="Enter quantity"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="stockReason">Reason (Optional)</label>
+
+                <textarea
+                    id="stockReason"
+                    placeholder="e.g. New stock received"
+                    rows="3"
+                ></textarea>
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="secondary-btn" id="cancelStockBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Adjustment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+</section>
 
 
             <!-- ========================= -->
             <!-- SALES PAGE -->
             <!-- ========================= -->
 
-            <section id="salesPage" class="page-section">
+            
+<section id="salesPage" class="page-section">
 
-                <div class="page-header">
-                    <div>
-                        <h1>Sales Management</h1>
-                        <p>Record and track your business sales.</p>
-                    </div>
+    <!-- SALES HEADER -->
+    <div class="page-header">
+        <div>
+            <h1>Sales Management</h1>
+            <p>Record and track your business sales.</p>
+        </div>
 
-                    <button class="primary-btn">
-                        + New Sale
-                    </button>
+        <button class="primary-btn" id="newSaleBtn">
+            + New Sale
+        </button>
+    </div>
+
+    <!-- SALES SUMMARY -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Sales</p>
+            <h2 id="totalSalesRevenue">₦0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Today's Revenue</p>
+            <h2 id="todaySalesRevenue">₦0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Transactions</p>
+            <h2 id="totalTransactions">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Products Sold</p>
+            <h2 id="totalProductsSold">0</h2>
+        </div>
+
+    </div>
+
+    <!-- SALES TRANSACTIONS -->
+    <div class="content-card">
+
+        <h3>Sales Transactions</h3>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="product-toolbar">
+
+            <input
+                type="text"
+                id="salesSearch"
+                placeholder="Search by transaction ID or customer..."
+            >
+
+            <select id="salesDateFilter">
+                <option value="all">All Transactions</option>
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+            </select>
+
+        </div>
+
+        <!-- SALES TABLE -->
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Customer</th>
+                        <th>Products</th>
+                        <th>Total Amount</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="salesTableBody">
+                    <!-- Sales transactions will appear here -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+<!-- NEW SALE MODAL -->
+   <div class="sale-modal-overlay" id="saleModal">
+    <div class="sale-modal-content">
+        <div class="sale-modal-header">
+            <div>
+                <h2>Record New Sale</h2>
+                <p>Add products and customer details to this transaction.</p>
+            </div>
+            <button type="button" id="closeSaleModal">&times;</button>
+        </div>
+
+        <form id="newSaleForm">
+            <div class="sale-form-group">
+                <label for="saleCustomer">Customer Name</label>
+                <input
+                    type="text"
+                    id="saleCustomer"
+                    placeholder="Enter customer name"
+                    required
+                >
+            </div>
+
+            <div class="sale-product-selection">
+                <div class="sale-form-group">
+                    <label for="saleProduct">Select Product</label>
+                    <select id="saleProduct">
+                        <option value="">Choose a product</option>
+                    </select>
                 </div>
 
-                <div class="stats-grid">
-
-                    <div class="stat-card">
-                        <p>Total Sales</p>
-                        <h2>0</h2>
-                    </div>
-
-                    <div class="stat-card">
-                        <p>Today's Revenue</p>
-                        <h2>₦0</h2>
-                    </div>
-
-                    <div class="stat-card">
-                        <p>Total Transactions</p>
-                        <h2>0</h2>
-                    </div>
-
+                <div class="sale-form-group">
+                    <label for="saleQuantity">Quantity</label>
+                    <input
+                        type="number"
+                        id="saleQuantity"
+                        min="1"
+                        value="1"
+                    >
                 </div>
 
-                <div class="content-card">
-                    <h3>Sales Transactions</h3>
-                    <p>Your recorded sales will appear here.</p>
-                </div>
+                <button type="button" id="addSaleProductBtn">
+                    Add Product
+                </button>
+            </div>
 
-            </section>
+            <h3>Selected Products</h3>
 
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Unit Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="saleCartTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align:center;">
+                                No products added yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sale-total">
+                <span>Total Amount:</span>
+                <strong id="saleTotalAmount">₦0</strong>
+            </div>
+
+            <div class="sale-modal-actions">
+                <button type="button" id="cancelSaleBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Sale</button>
+            </div>
+
+
+        </form>
+    </div>
+</div>
+
+
+
+<!-- VIEW SALE DETAILS MODAL -->
+<div class="sale-modal-overlay" id="viewSaleModal">
+    <div class="sale-modal-content">
+
+        <div class="sale-modal-header">
+            <div>
+                <h2>Sales Transaction Details</h2>
+                <p>Complete information about this transaction.</p>
+            </div>
+
+            <button type="button" id="closeViewSaleModal">
+                &times;
+            </button>
+        </div>
+
+        <div class="sale-details-info">
+            <p><strong>Transaction ID:</strong> <span id="viewSaleId"></span></p>
+            <p><strong>Customer:</strong> <span id="viewSaleCustomer"></span></p>
+            <p><strong>Date:</strong> <span id="viewSaleDate"></span></p>
+        </div>
+
+        <h3>Products Purchased</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody id="viewSaleItemsBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sale-total">
+            <span>Total Amount:</span>
+            <strong id="viewSaleTotal">₦0</strong>
+        </div>
+
+        <div class="sale-modal-actions">
+            <button type="button" id="closeViewSaleBtn">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+</section>
 
             <!-- ========================= -->
             <!-- REPORTS PAGE -->

@@ -565,3 +565,640 @@ td {
         gap: 0;
     }
 }
+
+
+/* =================================
+   PRODUCT STOCK STATUS
+================================= */
+
+.stock-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.in-stock {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.low-stock {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.out-of-stock {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+
+/* =================================
+   PRODUCT ACTION BUTTONS
+================================= */
+
+.edit-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.edit-btn:hover {
+    background: #bfdbfe;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+/* =================================
+   GABVAULT - RESPONSIVE PRODUCT TABLE
+================================= */
+
+/* Smooth table scrolling */
+
+.table-container {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f8fafc;
+}
+
+/* Product table appearance */
+
+table {
+    min-width: 1050px;
+}
+
+/* Table row hover effect */
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Keep table headings visible */
+
+thead th {
+    white-space: nowrap;
+}
+
+/* Keep action buttons together */
+
+td:last-child {
+    white-space: nowrap;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 768px) {
+
+    .table-container {
+        border-radius: 8px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+}
+
+/* =================================
+   FIX MOBILE TABLE OVERFLOW
+================================= */
+
+.dashboard-container {
+    width: 100%;
+    max-width: 100%;
+}
+
+.main-content {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.page-section {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.content-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.table-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-container table {
+    min-width: 1050px;
+    width: 100%;
+}
+
+
+/* =================================
+   GABVAULT - MOBILE PRODUCT CARDS
+================================= */
+
+@media (max-width: 600px) {
+
+    /* Prevent the product section from
+       making the entire page too wide */
+    .main-content,
+    .page-section,
+    .content-card,
+    .table-container {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Remove horizontal table scrolling
+       on mobile */
+    .table-container {
+        overflow-x: visible;
+    }
+
+    /* Make the table fit the mobile screen */
+    .table-container table {
+        width: 100%;
+        min-width: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* Hide the table headings on mobile */
+    .table-container thead {
+        display: none;
+    }
+
+    /* Change the table structure into blocks */
+    .table-container table,
+    .table-container tbody,
+    .table-container tbody tr {
+        display: block;
+        width: 100%;
+    }
+
+    /* Each product becomes its own card */
+    .table-container tbody tr {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 15px;
+        box-sizing: border-box;
+    }
+
+    /* Arrange each product detail in a row */
+    .table-container tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 9px 4px;
+        border-bottom: 1px solid #f1f5f9;
+        text-align: right;
+        box-sizing: border-box;
+    }
+
+    /* Add labels before each product detail */
+    .table-container tbody td::before {
+        font-weight: 600;
+        color: #64748b;
+        text-align: left;
+    }
+
+    .table-container tbody td:nth-child(1)::before {
+        content: "Product";
+    }
+
+    .table-container tbody td:nth-child(2)::before {
+        content: "SKU";
+    }
+
+    .table-container tbody td:nth-child(3)::before {
+        content: "Category";
+    }
+
+    .table-container tbody td:nth-child(4)::before {
+        content: "Cost Price";
+    }
+
+    .table-container tbody td:nth-child(5)::before {
+        content: "Selling Price";
+    }
+
+    .table-container tbody td:nth-child(6)::before {
+        content: "Profit";
+    }
+
+    .table-container tbody td:nth-child(7)::before {
+        content: "Quantity";
+    }
+
+    .table-container tbody td:nth-child(8)::before {
+        content: "Stock Status";
+    }
+
+    /* Keep the action buttons together */
+    .table-container tbody td:nth-child(9) {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        border-bottom: none;
+        padding-top: 12px;
+    }
+
+    .table-container tbody td:nth-child(9)::before {
+        content: "Actions";
+        margin-right: auto;
+    }
+
+    /* Handle the No products found message */
+    .table-container tbody td[colspan="9"] {
+        display: block;
+        text-align: center !important;
+    }
+
+    .table-container tbody td[colspan="9"]::before {
+        content: none;
+    }
+}
+
+
+
+/* =================================
+   INVENTORY STOCK ADJUSTMENT MODAL
+================================= */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.modal-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        padding: 18px;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+}
+
+
+/* STOCK MOVEMENT HISTORY */
+
+.stock-history-card {
+    margin-top: 25px;
+}
+
+.stock-history-card > p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.stock-movement {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stock-in {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.stock-out {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.stock-history-card .table-container {
+    overflow-x: auto;
+}
+
+
+
+/* ==============================
+   NEW SALE MODAL
+============================== */
+
+.sale-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 1100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.sale-modal-overlay.active {
+    display: flex;
+}
+
+.sale-modal-content {
+    background: #ffffff;
+    width: 100%;
+    max-width: 750px;
+    padding: 25px;
+    border-radius: 12px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.sale-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.sale-modal-header h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.sale-modal-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.sale-modal-header button {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.sale-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+.sale-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.sale-form-group input,
+.sale-form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.sale-product-selection {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#addSaleProductBtn {
+    padding: 12px 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+#addSaleProductBtn:hover {
+    background: #1d4ed8;
+}
+
+.sale-modal-content h3 {
+    font-size: 16px;
+    margin: 20px 0 15px;
+}
+
+.sale-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.sale-total strong {
+    font-size: 20px;
+    color: #2563eb;
+}
+
+.sale-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.sale-modal-actions button {
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#cancelSaleBtn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+@media (max-width: 600px) {
+    .sale-modal-content {
+        padding: 18px;
+    }
+
+    .sale-product-selection {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    #addSaleProductBtn {
+        width: 100%;
+    }
+
+    .sale-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .sale-modal-actions button {
+        width: 100%;
+    }
+}
+
+/* VIEW SALE DETAILS */
+
+.sale-details-info {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.sale-details-info p {
+    font-size: 14px;
+    color: #475569;
+    margin: 8px 0;
+}
+
+.sale-details-info strong {
+    color: #1e293b;
+}
+
+#closeViewSaleBtn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+
+
+
+

@@ -197,15 +197,46 @@ if (productModal) {
 
 // 4. DISPLAY PRODUCTS
 
+   
+
+// 4. DISPLAY PRODUCTS
+
 function displayProducts(productList = products) {
 
     if (!productsTableBody) return;
 
     productsTableBody.innerHTML = "";
 
+    if (productList.length === 0) {
+        productsTableBody.innerHTML = `
+            <tr>
+                <td colspan="9" style="text-align: center; padding: 20px;">
+                    No products found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
     productList.forEach(function(product) {
 
         const row = document.createElement("tr");
+
+        const profit = product.sellingPrice - product.costPrice;
+
+        let stockStatus = "";
+        let statusClass = "";
+
+        if (Number(product.quantity) === 0) {
+            stockStatus = "Out of Stock";
+            statusClass = "out-of-stock";
+        } else if (Number(product.quantity) <= 5) {
+            stockStatus = "Low Stock";
+            statusClass = "low-stock";
+        } else {
+            stockStatus = "In Stock";
+            statusClass = "in-stock";
+        }
 
         row.innerHTML = `
             <td>${product.name}</td>
@@ -213,13 +244,19 @@ function displayProducts(productList = products) {
             <td>${product.category}</td>
             <td>₦${Number(product.costPrice).toLocaleString("en-NG")}</td>
             <td>₦${Number(product.sellingPrice).toLocaleString("en-NG")}</td>
+            <td>₦${profit.toLocaleString("en-NG")}</td>
             <td>${product.quantity}</td>
             <td>
-                <button onclick="editProduct(${product.id})">
+                <span class="stock-status ${statusClass}">
+                    ${stockStatus}
+                </span>
+            </td>
+            <td>
+                <button class="edit-btn" onclick="editProduct(${product.id})">
                     Edit
                 </button>
 
-                <button onclick="deleteProduct(${product.id})">
+                <button class="delete-btn" onclick="deleteProduct(${product.id})">
                     Delete
                 </button>
             </td>
@@ -229,6 +266,7 @@ function displayProducts(productList = products) {
 
     });
 }
+
 
 
 // 5. SEARCH AND CATEGORY FILTER
