@@ -1,8 +1,14 @@
 
+// =========================================
 // GABVAULT - PRODUCTS MODULE
+// =========================================
 
-// 1. PRODUCT DATA
-let products = [
+
+// 1. PRODUCT DATA AND LOCAL STORAGE
+
+const savedProducts = localStorage.getItem("gabvaultProducts");
+
+const defaultProducts = [
     {
         id: 1,
         name: "HP Laptop",
@@ -41,8 +47,36 @@ let products = [
     }
 ];
 
+let products;
+
+try {
+    const parsedProducts = savedProducts
+        ? JSON.parse(savedProducts)
+        : null;
+
+    products = Array.isArray(parsedProducts)
+        ? parsedProducts
+        : defaultProducts;
+
+} catch (error) {
+    products = defaultProducts;
+}
+
+function saveProducts() {
+    localStorage.setItem(
+        "gabvaultProducts",
+        JSON.stringify(products)
+    );
+}
+
+// Save initial sample products if no saved data exists.
+if (savedProducts === null) {
+    saveProducts();
+}
+
 
 // 2. SELECT HTML ELEMENTS
+
 const productsTableBody =
     document.getElementById("productsTableBody");
 
@@ -52,8 +86,117 @@ const productSearch =
 const categoryFilter =
     document.getElementById("categoryFilter");
 
+const addProductBtn =
+    document.getElementById("addProductBtn");
 
-// 3. DISPLAY PRODUCTS
+const productModal =
+    document.getElementById("productModal");
+
+const closeProductModal =
+    document.getElementById("closeProductModal");
+
+const cancelProduct =
+    document.getElementById("cancelProduct");
+
+const productForm =
+    document.getElementById("productForm");
+
+
+// 3. PRODUCT MODAL
+
+let editingProductId = null;
+
+function openProductModal(product = null) {
+
+    if (!productModal || !productForm) return;
+
+    productForm.reset();
+
+    editingProductId = product ? product.id : null;
+
+    if (product) {
+
+        document.getElementById("productName").value =
+            product.name;
+
+        document.getElementById("productSKU").value =
+            product.sku;
+
+        document.getElementById("productCategory").value =
+            product.category;
+
+        document.getElementById("productCostPrice").value =
+            product.costPrice;
+
+        document.getElementById("productSellingPrice").value =
+            product.sellingPrice;
+
+        document.getElementById("productQuantity").value =
+            product.quantity;
+    }
+
+    const modalHeading =
+        productModal.querySelector(".modal-header h2");
+
+    if (modalHeading) {
+        modalHeading.textContent = product
+            ? "Edit Product"
+            : "Add New Product";
+    }
+
+    productModal.classList.add("show");
+
+    document.getElementById("productName").focus();
+}
+
+
+function closeProductModalWindow() {
+
+    if (!productModal) return;
+
+    productModal.classList.remove("show");
+
+    editingProductId = null;
+
+    if (productForm) {
+        productForm.reset();
+    }
+}
+
+
+if (addProductBtn) {
+    addProductBtn.addEventListener("click", function() {
+        openProductModal();
+    });
+}
+
+if (closeProductModal) {
+    closeProductModal.addEventListener(
+        "click",
+        closeProductModalWindow
+    );
+}
+
+if (cancelProduct) {
+    cancelProduct.addEventListener(
+        "click",
+        closeProductModalWindow
+    );
+}
+
+if (productModal) {
+    productModal.addEventListener("click", function(event) {
+
+        if (event.target === productModal) {
+            closeProductModalWindow();
+        }
+
+    });
+}
+
+
+// 4. DISPLAY PRODUCTS
+
 function displayProducts(productList = products) {
 
     if (!productsTableBody) return;
@@ -68,8 +211,8 @@ function displayProducts(productList = products) {
             <td>${product.name}</td>
             <td>${product.sku}</td>
             <td>${product.category}</td>
-            <td>₦${product.costPrice.toLocaleString()}</td>
-            <td>₦${product.sellingPrice.toLocaleString()}</td>
+            <td>₦${Number(product.costPrice).toLocaleString("en-NG")}</td>
+            <td>₦${Number(product.sellingPrice).toLocaleString("en-NG")}</td>
             <td>${product.quantity}</td>
             <td>
                 <button onclick="editProduct(${product.id})">
@@ -83,35 +226,34 @@ function displayProducts(productList = products) {
         `;
 
         productsTableBody.appendChild(row);
+
     });
 }
 
 
-// 4. SEARCH PRODUCTS
-function searchProducts() {
+// 5. SEARCH AND CATEGORY FILTER
 
-    const searchValue = productSearch.value.toLowerCase();
-
-    const filteredProducts = products.filter(function(product) {
-
-        return product.name.toLowerCase().includes(searchValue) ||
-               product.sku.toLowerCase().includes(searchValue);
-
-    });
-
-    displayProducts(filteredProducts);
-}
-
-
-// 5. FILTER PRODUCTS BY CATEGORY
 function filterProducts() {
 
-    const selectedCategory = categoryFilter.value;
+    const searchValue = productSearch
+        ? productSearch.value.toLowerCase().trim()
+        : "";
+
+    const selectedCategory = categoryFilter
+        ? categoryFilter.value
+        : "";
 
     const filteredProducts = products.filter(function(product) {
 
-        return selectedCategory === "" ||
-               product.category === selectedCategory;
+        const matchesSearch =
+            product.name.toLowerCase().includes(searchValue) ||
+            product.sku.toLowerCase().includes(searchValue);
+
+        const matchesCategory =
+            selectedCategory === "" ||
+            product.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
 
     });
 
@@ -119,7 +261,153 @@ function filterProducts() {
 }
 
 
-// 6. DELETE PRODUCTS
+if (productSearch) {
+    productSearch.addEventListener("input", filterProducts);
+}
+
+if (categoryFilter) {
+    categoryFilter.addEventListener("change", filterProducts);
+}
+
+
+// 6. ADD AND EDIT PRODUCTS
+
+if (productForm) {
+
+    productForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("productName").value.trim();
+
+        const sku =
+            document.getElementById("productSKU").value.trim();
+
+        const category =
+            document.getElementById("productCategory").value;
+
+        const costPriceInput =
+            document.getElementById("productCostPrice").value;
+
+        const sellingPriceInput =
+            document.getElementById("productSellingPrice").value;
+
+        const quantityInput =
+            document.getElementById("productQuantity").value;
+
+        const costPrice = Number(costPriceInput);
+        const sellingPrice = Number(sellingPriceInput);
+        const quantity = Number(quantityInput);
+
+
+        // Validate required fields
+
+        if (!name || !sku || !category) {
+            alert("Please complete all product details.");
+            return;
+        }
+
+
+        // Validate numeric fields
+
+        if (
+            costPriceInput === "" ||
+            sellingPriceInput === "" ||
+            quantityInput === "" ||
+            !Number.isFinite(costPrice) ||
+            !Number.isFinite(sellingPrice) ||
+            !Number.isInteger(quantity) ||
+            costPrice < 0 ||
+            sellingPrice < 0 ||
+            quantity < 0
+        ) {
+            alert("Please enter valid prices and a whole-number quantity.");
+            return;
+        }
+
+
+        // Check duplicate SKU
+
+        const duplicateSKU = products.some(function(product) {
+
+            return (
+                product.sku.toLowerCase() === sku.toLowerCase() &&
+                product.id !== editingProductId
+            );
+
+        });
+
+        if (duplicateSKU) {
+            alert("This SKU already exists. Please use a different SKU.");
+            return;
+        }
+
+
+        // Prepare product details
+
+        const productDetails = {
+            name: name,
+            sku: sku,
+            category: category,
+            costPrice: costPrice,
+            sellingPrice: sellingPrice,
+            quantity: quantity
+        };
+
+
+        if (editingProductId !== null) {
+
+            // UPDATE EXISTING PRODUCT
+
+            const productIndex = products.findIndex(function(product) {
+                return product.id === editingProductId;
+            });
+
+            if (productIndex === -1) return;
+
+            products[productIndex] = {
+                ...products[productIndex],
+                ...productDetails
+            };
+
+            alert("Product updated successfully!");
+
+        } else {
+
+            // ADD NEW PRODUCT
+
+            const newProduct = {
+                id: Date.now(),
+                ...productDetails
+            };
+
+            products.push(newProduct);
+
+            alert("Product added successfully!");
+
+        }
+
+
+        // Save changes permanently in browser storage
+
+        saveProducts();
+
+        // Refresh product table
+
+        filterProducts();
+
+        // Close modal
+
+        closeProductModalWindow();
+
+    });
+
+}
+
+
+// 7. DELETE PRODUCTS
+
 function deleteProduct(id) {
 
     const confirmDelete = confirm(
@@ -132,13 +420,17 @@ function deleteProduct(id) {
         return product.id !== id;
     });
 
-    displayProducts();
+    saveProducts();
 
-    console.log("Product deleted successfully.");
+    filterProducts();
+
+    alert("Product deleted successfully.");
+
 }
 
 
-// 7. EDIT PRODUCTS
+// 8. EDIT PRODUCTS
+
 function editProduct(id) {
 
     const product = products.find(function(item) {
@@ -147,27 +439,14 @@ function editProduct(id) {
 
     if (!product) return;
 
-    const newName = prompt("Enter product name:", product.name);
+    openProductModal(product);
 
-    if (newName === null || newName.trim() === "") return;
-
-    product.name = newName.trim();
-
-    displayProducts();
-
-    console.log("Product updated successfully.");
-}
-
-
-// 8. EVENT LISTENERS
-if (productSearch) {
-    productSearch.addEventListener("input", searchProducts);
-}
-
-if (categoryFilter) {
-    categoryFilter.addEventListener("change", filterProducts);
 }
 
 
 // 9. INITIAL DISPLAY
+
 displayProducts();
+
+console.log("GABVAULT Products Module Initialized Successfully!");
+ 

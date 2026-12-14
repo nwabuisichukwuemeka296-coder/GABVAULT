@@ -284,7 +284,7 @@
                         <p>Manage, search and organise your products.</p>
                     </div>
 
-                    <button class="primary-btn">
+                    <button class="primary-btn" id="addProductBtn">
                         + Add New Product
                     </button>
                 </div>
@@ -336,6 +336,125 @@
                 </div>
 
             </section>
+
+
+<!-- ADD PRODUCT MODAL -->
+
+<div class="modal-overlay" id="productModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Add New Product</h2>
+                <p>Enter the details of the product below.</p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeProductModal">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="productForm">
+
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="e.g. HP Laptop"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="productSKU">Product SKU</label>
+                <input
+                    type="text"
+                    id="productSKU"
+                    placeholder="e.g. HP-001"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="productCategory">Category</label>
+
+                <select id="productCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Food">Food</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="productCostPrice">Cost Price (₦)</label>
+                    <input
+                        type="number"
+                        id="productCostPrice"
+                        placeholder="0"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="productSellingPrice">Selling Price (₦)</label>
+                    <input
+                        type="number"
+                        id="productSellingPrice"
+                        placeholder="0"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+                <label for="productQuantity">Initial Quantity</label>
+                <input
+                    type="number"
+                    id="productQuantity"
+                    placeholder="Enter quantity"
+                    min="0"
+                    step="1"
+                    required
+                >
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="secondary-btn" id="cancelProduct">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Product
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
 
 
             <!-- ========================= -->
